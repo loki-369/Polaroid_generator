@@ -3,151 +3,253 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Polaroid Generator</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-        }
-        .container {
-            margin: 20px auto;
-            max-width: 800px;
-        }
-        .polaroid {
-            display: inline-block;
-            background: white;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-            text-align: center;
-            border: 1px solid black;
-        }
-        .polaroid img {
-            width: 100px;
-            height: 120px;
-            object-fit: cover;
-        }
-        #a3Preview {
-            width: 420mm;
-            height: 297mm;
-            display: grid;
-            grid-template-columns: repeat(7, 1fr); /* 7 images per row */
-            grid-template-rows: repeat(4, 1fr); /* 4 images per column */
-            background: grey;
-            margin: 0 auto;
-            padding: 0;
-            gap: 0; /* Removed spacing between polaroids */
-        }
-        #a3Preview img {
-            width: 100%;
-            height: 100%;
-            border: 1px solid black; /* 1px border */
-        }
-    </style>
+    <title>OrmaPrint - Print. Preserve. Remember.</title>
+    
+    <!-- SEO Optimization -->
+    <meta name="description" content="Generate high-resolution printable Polaroid grid layouts. Customize, rotate, crop, add captions, and export crisp landscape PDFs for A3 or A4 printing.">
+    
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&family=Caveat:wght@600;700&family=Architects+Daughter&family=Satisfy&family=Playpen+Sans:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Elegant Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- jsPDF High Fidelity Export Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <!-- App Stylesheet -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Polaroid Generator</h1>
-        <input type="file" id="imageInput" accept="image/*" multiple>
-        <button onclick="generatePolaroids()">Generate Polaroids</button>
-        <button onclick="arrangeInA3()">Arrange in A3</button>
-        <button onclick="downloadPDF()">Download as PDF</button>
+
+    <div class="app-container">
         
-        <div id="preview"></div>
-        <h2>A3 Preview</h2>
-        <div id="a3Preview"></div>
+        <!-- Left Sidebar: Controls & Uploads -->
+        <aside class="sidebar">
+            
+            <!-- Brand Section -->
+            <div class="brand-section">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-camera-retro"></i>
+                </div>
+                <div>
+                    <div class="brand-title">OrmaPrint</div>
+                    <div class="brand-tagline" style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.6; margin-top: 2px;">Print. Preserve. Remember.</div>
+                </div>
+            </div>
+
+            <!-- Drag and Drop Zone -->
+            <div class="config-group">
+                <div class="config-group-title">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <span>Add Photos</span>
+                </div>
+                <input type="file" id="imageInput" accept="image/*" multiple style="display: none;">
+                <div id="dropzone" class="dropzone">
+                    <i class="fa-solid fa-images dropzone-icon"></i>
+                    <div class="dropzone-text">Drag & Drop Photos</div>
+                    <div class="dropzone-sub">or click to browse local files</div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px;">
+                    <button id="btnLoadSamples" class="btn btn-secondary" style="padding: 8px 12px; font-size: 11px;">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Load Samples
+                    </button>
+                    <button id="btnClearAll" class="btn btn-secondary" style="padding: 8px 12px; font-size: 11px;">
+                        <i class="fa-solid fa-trash-can"></i> Clear All
+                    </button>
+                </div>
+            </div>
+
+            <!-- Document Format Settings -->
+            <div class="config-group">
+                <div class="config-group-title">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>Layout Configuration</span>
+                </div>
+                
+                <div class="form-field">
+                    <label for="paperSizeSelect">Paper Format & Grid</label>
+                    <select id="paperSizeSelect" class="input-select">
+                        <option value="a3-28" selected>A3 Landscape • 7x4 Grid (28 Polaroids)</option>
+                        <option value="a4-9">A4 Landscape • 3x3 Grid (9 Polaroids)</option>
+                        <option value="a4-8">A4 Landscape • 4x2 Grid (8 Polaroids)</option>
+                    </select>
+                </div>
+
+                <div class="toggle-field">
+                    <span class="toggle-label">Print Cutting Guides</span>
+                    <label style="position: relative; display: inline-block;">
+                        <input type="checkbox" id="guidesToggle" checked>
+                        <div class="toggle-switch"></div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Aesthetic Polaroid Themes -->
+            <div class="config-group">
+                <div class="config-group-title">
+                    <i class="fa-solid fa-palette"></i>
+                    <span>Global Card Theme</span>
+                </div>
+                
+                <div class="form-field">
+                    <label style="margin-bottom: 6px;">Frame Shading Color</label>
+                    <div class="swatch-grid">
+                        <button class="swatch-btn active" data-color="white" style="background-color: #ffffff; border: 1px solid rgba(0,0,0,0.15);" title="Classic White"></button>
+                        <button class="swatch-btn" data-color="ivory" style="background-color: #fdfbf7; border: 1px solid rgba(0,0,0,0.1);" title="Warm Ivory"></button>
+                        <button class="swatch-btn" data-color="sepia" style="background-color: #f6ebd2; border: 1px solid rgba(0,0,0,0.1);" title="Retro Sepia"></button>
+                        <button class="swatch-btn" data-color="charcoal" style="background-color: #1e293b;" title="Midnight Charcoal"></button>
+                        <button class="swatch-btn" data-color="rose" style="background-color: #ffebee;" title="Pastel Rose"></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Print Statistics -->
+            <div class="stats-container">
+                <div class="stat-box">
+                    <div id="statCount" class="stat-val">0</div>
+                    <div class="stat-label">Total Photos</div>
+                </div>
+                <div class="stat-box">
+                    <div id="statPages" class="stat-val">1</div>
+                    <div class="stat-label">PDF Pages</div>
+                </div>
+            </div>
+
+            <!-- Export / Save Action Button -->
+            <button id="btnExportPDF" class="btn btn-success" style="margin-top: auto;">
+                <i class="fa-solid fa-file-pdf"></i>
+                <span>Download Print Ready PDF</span>
+            </button>
+            
+        </aside>
+
+        <!-- Right Main Workspace: Interactive Mockup Print Sheet -->
+        <main class="workspace">
+            
+            <header class="workspace-header">
+                <div class="workspace-title">
+                    <i class="fa-solid fa-file-invoice"></i>
+                    <span>Print Workspace Sheet</span>
+                </div>
+                <span id="layoutBadge" class="workspace-badge">A3 Paper Size (28 Polaroids • 7x4)</span>
+            </header>
+
+            <!-- Sheet Workspace container -->
+            <div class="sheet-container">
+                
+                <!-- Realistic Paper Layout Canvas Mockup -->
+                <div id="paperSheet" class="paper-sheet format-a3 show-guides" style="display: none;">
+                    <div id="gridContainer" class="grid-container">
+                        <!-- Custom rendered polaroids dynamically generated here -->
+                    </div>
+                </div>
+
+                <!-- Beautiful empty state fallback placeholder -->
+                <div id="sheetPlaceholder" class="sheet-placeholder">
+                    <i class="fa-solid fa-photo-film sheet-placeholder-icon"></i>
+                    <h2 style="font-weight: 700;">No Polaroids Generated Yet</h2>
+                    <p style="font-size: 13px; max-width: 320px; line-height: 1.6;">
+                        Drag and drop photos directly onto the sidebar, load sample visuals, or browse files to design your high-res print sheet layouts.
+                    </p>
+                </div>
+
+            </div>
+
+        </main>
+
     </div>
 
-    <script>
-        let polaroids = [];
-
-        function generatePolaroids() {
-            const input = document.getElementById("imageInput");
-            if (input.files.length === 0) return;
-
-            Array.from(input.files).forEach(file => {
-                const reader = new FileReader();
-                reader.onload = function (e) {
-                    const img = document.createElement("img");
-                    img.src = e.target.result;
-                    img.onload = function () {
-                        const canvas = document.createElement("canvas");
-                        const ctx = canvas.getContext("2d");
-
-                        // Square crop
-                        const squareSize = Math.min(img.width, img.height);
-                        const startX = (img.width - squareSize) / 2;
-                        const startY = (img.height - squareSize) / 2;
-
-                        // Polaroid dimensions
-                        canvas.width = 1039;
-                        canvas.height = 1262;
-
-                        // Background color
-                        ctx.fillStyle = "white";
-                        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-                        // Draw cropped image
-                        ctx.drawImage(img, startX, startY, squareSize, squareSize, 75, 75, 890, 890);
-
-                        // Border around the polaroid
-                        ctx.strokeStyle = "black";
-                        ctx.lineWidth = 1;
-                        ctx.strokeRect(0, 0, canvas.width, canvas.height);
-
-                        // Convert to compressed JPEG instead of PNG
-                        const imgData = canvas.toDataURL("image/jpeg", 0.6); // 60% quality
-                        polaroids.push(imgData);
-
-                        // Add to preview
-                        const polaroidDiv = document.createElement("div");
-                        polaroidDiv.classList.add("polaroid");
-                        polaroidDiv.innerHTML = `<img src='${imgData}'>`;
-                        document.getElementById("preview").appendChild(polaroidDiv);
-                    };
-                };
-                reader.readAsDataURL(file);
-            });
-        }
-
-        function arrangeInA3() {
-            const a3Div = document.getElementById("a3Preview");
-            a3Div.innerHTML = "";
+    <!-- Individual Polaroid Editing Dialog Modal -->
+    <div id="editorModal" class="modal-overlay">
+        <div class="modal-content">
             
-            polaroids.slice(0, 28).forEach(src => {
-                const img = document.createElement("img");
-                img.src = src;
-                a3Div.appendChild(img);
-            });
-        }
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fa-solid fa-sliders" style="color: var(--accent-color); margin-right: 6px;"></i>
+                    <span>Customize Polaroid Frame</span>
+                </div>
+                <button id="modalClose" class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
 
-        function downloadPDF() {
-            const { jsPDF } = window.jspdf;
-            const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a3" });
+            <div class="modal-body">
+                
+                <!-- Live card mockup preview column -->
+                <div class="modal-preview-wrapper">
+                    <div class="modal-polaroid-mock">
+                        <div class="modal-polaroid-img-box">
+                            <img id="modalMockImg" class="modal-polaroid-img" src="" alt="Live Mockup Preview">
+                        </div>
+                        <div id="modalMockText" class="modal-polaroid-text"></div>
+                    </div>
+                </div>
 
-            let x = 0, y = 0;
-            const imageWidth = 420 / 7; // 7 columns
-            const imageHeight = 297 / 4; // 4 rows
-            const imagesPerPage = 28;
+                <!-- Settings Controls column -->
+                <div class="modal-form">
+                    
+                    <div class="form-field">
+                        <label for="modalCaptionInput">Polaroid Text Caption</label>
+                        <input type="text" id="modalCaptionInput" class="input-text" maxlength="20" placeholder="Type a vintage memory...">
+                    </div>
 
-            polaroids.slice(0, imagesPerPage).forEach((src, index) => {
-                doc.addImage(src, "JPEG", x, y, imageWidth, imageHeight);
-                doc.rect(x, y, imageWidth, imageHeight, "S"); // Border for PDF images
-                x += imageWidth;
+                    <div class="form-field">
+                        <label for="modalFontSelect">Handwriting Typography</label>
+                        <select id="modalFontSelect" class="input-select">
+                            <option value="Caveat">Elegant Signature (Caveat)</option>
+                            <option value="Satisfy">Vibrant Cursive (Satisfy)</option>
+                            <option value="Architects Daughter">Cozy Architectural (Architects Daughter)</option>
+                            <option value="Playpen Sans">Clean Hand-lettered (Playpen Sans)</option>
+                        </select>
+                    </div>
 
-                if ((index + 1) % 7 === 0) { // New row after 7 images
-                    x = 0;
-                    y += imageHeight;
-                }
+                    <div class="range-slider-container">
+                        <div class="range-slider-header">
+                            <span>Image Crop Alignment</span>
+                            <span>Slide to Center</span>
+                        </div>
+                        <input type="range" id="modalCropSlider" class="input-range" min="0" max="100" value="50">
+                    </div>
 
-                if ((index + 1) % imagesPerPage === 0) {
-                    doc.addPage();
-                    x = 0;
-                    y = 0;
-                }
-            });
+                    <div class="form-field">
+                        <label style="margin-bottom: 6px;">Clockwise Orientation</label>
+                        <div class="rotate-btns-row">
+                            <button class="rotate-btn active" data-deg="0">0°</button>
+                            <button class="rotate-btn" data-deg="90">90°</button>
+                            <button class="rotate-btn" data-deg="180">180°</button>
+                            <button class="rotate-btn" data-deg="270">270°</button>
+                        </div>
+                    </div>
 
-            doc.save("Polaroid_A3.pdf");
-        }
-    </script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button id="cancelEditBtn" class="btn btn-secondary" style="width: auto;">Cancel</button>
+                <button id="saveEditBtn" class="btn btn-primary" style="width: auto;">
+                    <i class="fa-solid fa-circle-check"></i> Save Details
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- PDF High-Resolution Engine Exporting Progress Overlay -->
+    <div id="progressOverlay" class="progress-overlay">
+        <div class="progress-card">
+            <i class="fas fa-circle-notch progress-spinner"></i>
+            <div class="progress-title">Assembling Print Layout</div>
+            <div class="progress-text">Rerendering canvases to maximum DPI scale...</div>
+            <div class="progress-bar-bg">
+                <div id="progressFill" class="progress-bar-fill"></div>
+            </div>
+            <div id="progressLabel" style="font-size: 11px; color: var(--text-secondary); margin-top: 12px;">Initiating...</div>
+        </div>
+    </div>
+
+    <!-- Application Script -->
+    <script src="app.js"></script>
 </body>
 </html>

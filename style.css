@@ -1,0 +1,929 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&family=Caveat:wght@600;700&family=Architects+Daughter&family=Satisfy&family=Playpen+Sans:wght@500;700&display=swap');
+
+/* --- Unique Neo-Brutalist Zine Theme Variables --- */
+:root {
+    --bg-main: #f5f2eb;            /* Warm cream studio desk color */
+    --bg-sidebar: #fcfbf9;         /* Lighter paper color for menus */
+    --bg-card: #ffffff;            /* Solid crisp white */
+    
+    --color-black: #1a1a1a;        /* High-contrast solid charcoal/black */
+    --color-terracotta: #e05e3f;   /* Warm terracotta clay primary */
+    --color-terracotta-dark: #c54a2c;
+    --color-mustard: #f4be4f;      /* Muted mustard yellow secondary */
+    --color-mustard-dark: #dca332;
+    --color-sage: #8da488;         /* Muted natural sage green */
+    --color-sage-dark: #748c6f;
+    --color-sand: #e6dfd3;         /* Muted sand */
+    
+    --font-ui: 'Plus Jakarta Sans', sans-serif;
+    --font-header: 'Playfair Display', serif;
+    
+    /* Strong Neo-Brutalist Aesthetics */
+    --border-thick: 2px solid var(--color-black);
+    --border-thin: 1px solid var(--color-black);
+    --shadow-flat: 4px 4px 0px var(--color-black);
+    --shadow-flat-lg: 8px 8px 0px var(--color-black);
+    --shadow-flat-sm: 2px 2px 0px var(--color-black);
+    --radius-brutal: 0px;          /* Zero border radius for that raw, hand-cut zine feel */
+    
+    /* Paper sizes */
+    --a3-width: 840px;
+    --a3-height: 594px;
+    --a4-width: 594px;
+    --a4-height: 840px;
+}
+
+/* --- Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--color-black);
+    font-family: var(--font-ui);
+    min-height: 100vh;
+    line-height: 1.4;
+    overflow-x: hidden;
+}
+
+/* --- Layout Grid --- */
+.app-container {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    min-height: 100vh;
+    width: 100vw;
+}
+
+/* --- Sidebar (Studio Toolbox) --- */
+.sidebar {
+    background-color: var(--bg-sidebar);
+    border-right: var(--border-thick);
+    padding: 28px 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-black) transparent;
+}
+
+/* Editorial Brand Identity */
+.brand-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 20px;
+    border-bottom: var(--border-thick);
+}
+
+.brand-logo {
+    width: 40px;
+    height: 40px;
+    background-color: var(--color-terracotta);
+    border: var(--border-thick);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-3deg);
+    transition: transform 0.2s ease;
+}
+
+.brand-logo:hover {
+    transform: rotate(3deg) scale(1.05);
+}
+
+.brand-logo i {
+    font-size: 18px;
+    color: var(--bg-card);
+}
+
+.brand-title {
+    font-family: var(--font-header);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--color-black);
+}
+
+/* Zine Sidebar Config blocks */
+.config-group {
+    background-color: var(--bg-card);
+    border: var(--border-thick);
+    box-shadow: var(--shadow-flat);
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.config-group:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-flat-lg);
+}
+
+.config-group-title {
+    font-family: var(--font-header);
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--color-black);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: var(--border-thin);
+    padding-bottom: 6px;
+}
+
+.config-group-title i {
+    color: var(--color-terracotta);
+}
+
+/* Inputs & Form Styling */
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-field label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--color-black);
+}
+
+.input-select, .input-text {
+    width: 100%;
+    background-color: var(--bg-sidebar);
+    border: var(--border-thick);
+    border-radius: var(--radius-brutal);
+    padding: 10px 12px;
+    color: var(--color-black);
+    font-family: inherit;
+    font-weight: 500;
+    font-size: 13px;
+    outline: none;
+    transition: background-color 0.2s ease;
+}
+
+.input-select:focus, .input-text:focus {
+    background-color: var(--bg-card);
+}
+
+/* Retro Toggle Switch (Square Brutalist Layout) */
+.toggle-field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    user-select: none;
+    padding-top: 4px;
+}
+
+.toggle-label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.toggle-switch {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    background-color: var(--bg-sidebar);
+    border: var(--border-thick);
+    border-radius: var(--radius-brutal);
+    transition: background-color 0.2s ease;
+}
+
+.toggle-switch::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background-color: var(--color-black);
+    top: 2px;
+    left: 2px;
+    transition: left 0.15s steps(2);
+}
+
+input[type="checkbox"] {
+    display: none;
+}
+
+input[type="checkbox"]:checked + .toggle-switch {
+    background-color: var(--color-mustard);
+}
+
+input[type="checkbox"]:checked + .toggle-switch::after {
+    left: 22px;
+}
+
+/* Color Swatches Grid */
+.swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+.swatch-btn {
+    aspect-ratio: 1;
+    border: var(--border-thick);
+    cursor: pointer;
+    transition: transform 0.1s ease;
+    border-radius: var(--radius-brutal);
+}
+
+.swatch-btn:hover {
+    transform: scale(1.08) rotate(3deg);
+}
+
+.swatch-btn.active {
+    box-shadow: var(--shadow-flat-sm);
+    transform: translate(-1px, -1px);
+}
+
+/* Drag Dropzone - Cutout Box Design */
+.dropzone {
+    border: 2px dashed var(--color-black);
+    background-color: var(--bg-sidebar);
+    padding: 24px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.dropzone:hover, .dropzone.dragover {
+    background-color: var(--color-sand);
+}
+
+.dropzone-icon {
+    font-size: 32px;
+    color: var(--color-black);
+    margin-bottom: 6px;
+}
+
+.dropzone-text {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.dropzone-sub {
+    font-size: 11px;
+    color: rgba(0, 0, 0, 0.6);
+    margin-top: 2px;
+}
+
+/* Neo-Brutalist Box Shadow Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px 16px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 13px;
+    border: var(--border-thick);
+    border-radius: var(--radius-brutal);
+    cursor: pointer;
+    outline: none;
+    transform: translate(0, 0);
+    transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.15s ease;
+}
+
+.btn-primary {
+    background-color: var(--color-terracotta);
+    color: var(--bg-card);
+    box-shadow: var(--shadow-flat);
+}
+
+.btn-primary:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-flat-lg);
+}
+
+.btn-primary:active {
+    transform: translate(0, 0);
+    box-shadow: none;
+}
+
+.btn-success {
+    background-color: var(--color-sage);
+    color: var(--bg-card);
+    box-shadow: var(--shadow-flat);
+}
+
+.btn-success:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-flat-lg);
+}
+
+.btn-success:active {
+    transform: translate(0, 0);
+    box-shadow: none;
+}
+
+.btn-secondary {
+    background-color: var(--bg-sidebar);
+    color: var(--color-black);
+    box-shadow: var(--shadow-flat-sm);
+}
+
+.btn-secondary:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: var(--shadow-flat);
+}
+
+.btn-secondary:active {
+    transform: translate(0, 0);
+    box-shadow: none;
+}
+
+/* Retro Count Badges */
+.stats-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.stat-box {
+    background-color: var(--bg-card);
+    border: var(--border-thick);
+    box-shadow: var(--shadow-flat-sm);
+    padding: 10px 8px;
+    text-align: center;
+}
+
+.stat-val {
+    font-family: var(--font-header);
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--color-black);
+}
+
+.stat-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.6);
+}
+
+/* --- Main Workspace Canvas Sheet Preview --- */
+.workspace {
+    display: flex;
+    flex-direction: column;
+    padding: 32px;
+    overflow-y: auto;
+    align-items: center;
+    justify-content: flex-start;
+    height: 100vh;
+    position: relative;
+    scrollbar-width: thin;
+    flex-grow: 1;
+}
+
+.workspace-header {
+    width: 100%;
+    max-width: 840px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    border-bottom: var(--border-thick);
+    padding-bottom: 12px;
+}
+
+.workspace-title {
+    font-family: var(--font-header);
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--color-black);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.workspace-badge {
+    background-color: var(--color-mustard);
+    color: var(--color-black);
+    border: var(--border-thick);
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    transform: rotate(1deg);
+}
+
+/* Paper Sheet Wrapper */
+.sheet-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+/* Realistic layout sheet with Brutalist offset shadow */
+.paper-sheet {
+    background-color: #ffffff;
+    border: var(--border-thick);
+    box-shadow: var(--shadow-flat-lg);
+    position: relative;
+    transform-origin: top center;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    overflow: hidden;
+    user-select: none;
+}
+
+/* Format Sizes */
+.paper-sheet.format-a3 {
+    width: var(--a3-width);
+    height: var(--a3-height);
+}
+
+.paper-sheet.format-a4 {
+    width: var(--a4-width);
+    height: var(--a4-height);
+}
+
+/* Layout Grid settings */
+.grid-container {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    gap: 0;
+    margin: 0;
+}
+
+.paper-sheet.format-a3 .grid-container {
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+}
+
+.paper-sheet.format-a4.grid-3x3 .grid-container {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+}
+
+.paper-sheet.format-a4.grid-4x2 .grid-container {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+}
+
+/* --- Polaroid Rendered Card inside Grid --- */
+.polaroid-card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    cursor: grab;
+    transition: transform 0.15s ease;
+    border: 1px solid rgba(0, 0, 0, 0.12); /* Mimic physical cutting border */
+}
+
+/* Dotted cutting guidelines toggle */
+.paper-sheet.show-guides .polaroid-card {
+    border: 1px dashed rgba(26, 26, 26, 0.4);
+}
+
+.polaroid-card:hover {
+    z-index: 5;
+    transform: scale(1.03);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.polaroid-card:active {
+    cursor: grabbing;
+}
+
+/* Dragging visual */
+.polaroid-card.dragging {
+    opacity: 0.45;
+    background-color: var(--color-sand) !important;
+    border: 2px dashed var(--color-black) !important;
+}
+
+/* Photo Box Inside Polaroid */
+.polaroid-image-wrapper {
+    width: 86%;
+    height: 70%;
+    margin-top: 7%;
+    position: relative;
+    overflow: hidden;
+    background-color: var(--bg-main);
+    border: var(--border-thin);
+}
+
+.polaroid-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+/* Text Caption */
+.polaroid-caption {
+    width: 100%;
+    height: 23%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 6px 4px 6px;
+    overflow: hidden;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--color-black);
+    word-break: break-word;
+}
+
+/* Polaroid Actions Overlay on Hover */
+.polaroid-actions {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    display: flex;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    transform: translateY(-2px);
+    z-index: 10;
+}
+
+.polaroid-card:hover .polaroid-actions {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.action-badge {
+    width: 26px;
+    height: 26px;
+    background-color: var(--bg-card);
+    border: var(--border-thick);
+    box-shadow: var(--shadow-flat-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-black);
+    cursor: pointer;
+    font-size: 10px;
+    transition: transform 0.1s ease;
+}
+
+.action-badge:hover {
+    transform: scale(1.1) translate(-1px, -1px);
+    box-shadow: var(--shadow-flat);
+}
+
+.action-badge.edit:hover {
+    background-color: var(--color-mustard);
+}
+
+.action-badge.delete:hover {
+    background-color: var(--color-terracotta);
+    color: var(--bg-card);
+}
+
+/* Empty Sheet Canvas Placeholder */
+.sheet-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    color: var(--color-black);
+    text-align: center;
+    padding: 80px 20px;
+    border: 3px dashed var(--color-black);
+    width: 100%;
+    max-width: 580px;
+    background-color: var(--bg-card);
+    box-shadow: var(--shadow-flat);
+    margin-top: 60px;
+}
+
+.sheet-placeholder-icon {
+    font-size: 48px;
+    color: var(--color-terracotta);
+}
+
+/* --- Dialog Modals --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(245, 242, 235, 0.85); /* Muted cream opacity overlay */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.modal-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    background-color: var(--bg-card);
+    border: var(--border-thick);
+    box-shadow: var(--shadow-flat-lg);
+    width: 90%;
+    max-width: 580px;
+    overflow: hidden;
+    transform: translateY(10px);
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-overlay.open .modal-content {
+    transform: translateY(0);
+}
+
+.modal-header {
+    padding: 16px 20px;
+    border-bottom: var(--border-thick);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-title {
+    font-family: var(--font-header);
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--color-black);
+}
+
+.modal-close {
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    color: var(--color-black);
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.modal-body {
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 24px;
+}
+
+/* Modal Live Preview */
+.modal-preview-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-polaroid-mock {
+    width: 170px;
+    height: 208px;
+    background-color: #ffffff;
+    border: var(--border-thick);
+    box-shadow: var(--shadow-flat-sm);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.modal-polaroid-img-box {
+    width: 150px;
+    height: 150px;
+    overflow: hidden;
+    background-color: var(--bg-main);
+    position: relative;
+    border: var(--border-thin);
+}
+
+.modal-polaroid-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.modal-polaroid-text {
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--color-black);
+    width: 100%;
+    text-align: center;
+    padding-top: 4px;
+}
+
+/* Modal Form styling */
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.range-slider-container {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.range-slider-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--color-black);
+}
+
+.input-range {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 8px;
+    background-color: var(--bg-sidebar);
+    border: var(--border-thick);
+    outline: none;
+}
+
+.input-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    background-color: var(--color-terracotta);
+    border: var(--border-thick);
+    cursor: pointer;
+}
+
+.rotate-btns-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.rotate-btn {
+    background-color: var(--bg-sidebar);
+    border: var(--border-thick);
+    padding: 8px;
+    color: var(--color-black);
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    transition: transform 0.1s ease;
+}
+
+.rotate-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: var(--shadow-flat-sm);
+}
+
+.rotate-btn.active {
+    background-color: var(--color-mustard);
+    transform: translate(0, 0);
+    box-shadow: none;
+}
+
+.modal-footer {
+    padding: 16px 20px;
+    border-top: var(--border-thick);
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* --- Progress Overlay during generation --- */
+.progress-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(245, 242, 235, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.progress-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.progress-card {
+    background-color: var(--bg-card);
+    border: var(--border-thick);
+    box-shadow: var(--shadow-flat-lg);
+    padding: 32px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.progress-spinner {
+    font-size: 36px;
+    color: var(--color-terracotta);
+    margin-bottom: 16px;
+    animation: brutal-spin 1s steps(8) infinite;
+    display: inline-block;
+}
+
+.progress-title {
+    font-family: var(--font-header);
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.progress-text {
+    font-size: 13px;
+    color: rgba(0, 0, 0, 0.7);
+    margin-bottom: 20px;
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 12px;
+    background-color: var(--bg-sidebar);
+    border: var(--border-thick);
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    width: 0%;
+    height: 100%;
+    background-color: var(--color-sage);
+    transition: width 0.1s steps(10);
+}
+
+/* --- Keyframe Animations --- */
+@keyframes brutal-spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsive scaling rules */
+@media (max-width: 1200px) {
+    .app-container {
+        grid-template-columns: 320px 1fr;
+    }
+    :root {
+        --a3-width: 640px;
+        --a3-height: 452px;
+        --a4-width: 452px;
+        --a4-height: 640px;
+    }
+}
+
+@media (max-width: 992px) {
+    .app-container {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+    .sidebar {
+        height: auto;
+        position: relative;
+    }
+    .workspace {
+        height: auto;
+        min-height: calc(100vh - 400px);
+    }
+    :root {
+        --a3-width: 100%;
+        --a3-height: calc(100vw * 0.707);
+        --a4-width: calc(100vw * 0.707);
+        --a4-height: 100vw;
+    }
+    .sheet-container {
+        padding: 0 10px;
+    }
+}
