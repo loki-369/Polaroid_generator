@@ -7,10 +7,18 @@ Designed for perfect physical cut-outs and tactile memory albums.
 
 ---
 
+## 💡 Why OrmaPrint?
+
+OrmaPrint started from a problem I kept facing during college events. Every time I needed Polaroid prints, I would spend hours arranging photos manually in Photoshop or trying different mobile apps to get the layout right. After doing this repeatedly for multiple events, I realized I was solving the same problem again and again. Instead of continuing the manual work, I decided to build a tool that could do it for me. 
+
+That idea became OrmaPrint—a website that automatically generates printable Polaroid sheets in seconds. Now, with more events ahead, I don't have to worry about designing layouts from scratch anymore; I simply open OrmaPrint and get the job done.
+
+---
+
 ## 🌟 Premium Features
 
 - **High-Fidelity Canvas Rendering:** Custom canvas pipeline generating individual polaroids at a high-res density of **1039 × 1262 px** for print.
-- **Glassmorphic Dark Theme Dashboard:** A sleek, fully responsive dashboard built with a professional slate/indigo palette, micro-animations, and ambient glowing backgrounds.
+- **Neo-Brutalist Zine Theme:** An interesting, high-contrast light theme using tactile paper backgrounds, terracotta and mustard accents, thick solid borders, and flat offset shadows for an artistic feel.
 - **Interactive Drag & Drop Sorting:** natively reorder polaroids on the layout sheet using native HTML5 drag-and-drop mechanics.
 - **Advanced Individual Photo Editor:** 
   - **Live Crop Alignment:** Use range sliders to adjust square cropping offset on wide/tall photos in real time.
